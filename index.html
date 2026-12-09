@@ -1,80 +1,1292 @@
-<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Last of Us Part I – Kompletní checklist</title>
-<style>
-:root{--bg:#101713;--panel:#1b251e;--panel2:#243128;--txt:#e8eee8;--muted:#aab7ac;--green:#a8c58d;--line:#39483c;--gold:#d8bd79}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#101713,#1a281e);color:var(--txt);font:16px/1.5 system-ui,Segoe UI,sans-serif}
-main{width:min(980px,94%);margin:34px auto 70px}header{padding:28px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#2b3c2d,#19241c)}
-.eyebrow{color:var(--green);letter-spacing:.15em;text-transform:uppercase;font-size:.75rem;font-weight:700}h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:10px 0}
-p{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat,.chapter{background:var(--panel);border:1px solid var(--line);border-radius:14px}
-.stat{padding:14px}.stat b{display:block;color:var(--green);font-size:1.6rem}.stat span{color:var(--muted);font-size:.85rem}
-.bar{height:10px;background:#2c392f;border-radius:20px;overflow:hidden}.bar>div{height:100%;width:0;background:var(--green);transition:width .2s}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}button{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:9px 13px;font:inherit;cursor:pointer}
-#status{color:var(--muted);margin-left:auto;align-self:center}.chapter{padding:19px;margin:15px 0}.chhead{display:flex;justify-content:space-between;gap:12px;align-items:center}
-h2{font-size:1.2rem;margin:0}.chcount{color:var(--green);font-size:.85rem;white-space:nowrap}.cat{margin:17px 0 6px;color:var(--gold);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
-.item{display:flex;gap:10px;padding:8px 6px;border-top:1px solid #2d3a30}.item input{accent-color:var(--green);width:18px;height:18px;margin-top:3px;flex:none}.item label{flex:1;cursor:pointer}.item.done label{text-decoration:line-through;color:#87968a}
-.note{padding:15px 17px;border-left:3px solid var(--gold);background:#242b22;border-radius:8px;color:var(--muted);margin-top:20px;font-size:.9rem}
-a{color:var(--green)}footer{color:var(--muted);font-size:.8rem;margin-top:24px}
-@media(max-width:550px){.stats{grid-template-columns:1fr 1fr}.chapter{padding:14px}#status{width:100%;margin-left:0}}
-@media print{body{background:white;color:#111}.chapter,.stat,header{background:white;color:#111;border-color:#aaa}.item.done label{text-decoration:line-through}.tools{display:none}.cat,.chcount,.stat b,.eyebrow{color:#333}p,.stat span,footer{color:#444}}
-</style></head><body><main>
-<header><div class="eyebrow">The Last of Us Part I · Remake + Left Behind</div><h1>Kompletní checklist</h1>
-<p>Všechny hlavní kapitoly hry i příběhové DLC Left Behind. Odškrtávej artefakty, přívěsky, komiksy, manuály, rozhovory, vtipy, další položky a Shiv Doors.</p></header>
-<div class="stats"><div class="stat"><b id="done">0</b><span>Splněno</span></div><div class="stat"><b id="total">0</b><span>Položek v checklistu</span></div><div class="stat"><b id="pct">0 %</b><span>Dokončeno</span></div></div>
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last of Us Part I – Checklist collectible items</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+<header>
+<div class="eyebrow">The Last of Us Part I · Remake + Left Behind</div>
+<h1>Checklist collectible items</h1>
+</header>
+<div class="stats">
+<div class="stat">
+<b id="done">0</b><span>Completed</span>
+</div>
+<div class="stat">
+<b id="total">0</b><span>Items in checklist</span>
+</div>
+<div class="stat">
+<b id="pct">0 %</b><span>Completed</span>
+</div>
+</div>
 <div class="bar"><div id="fill"></div></div>
-<div class="tools"><button id="reset">Vynulovat vše</button><button id="print">Vytisknout checklist</button><span id="status">Zatím nezačato</span></div>
-<div id="chapters"></div>
+<div class="tools">
+<button id="reset">Reset All</button><button id="print">Print Checklist</button><span id="status">Not started yet</span>
+</div>
 
-<section class="chapter">
- <div class="chhead"><h2>Shiv Doors · Dveře na kudlu</h2><span class="chcount"></span></div>
- <p style="color:var(--muted);margin:8px 0 12px">Samostatný checklist 13 dveří v hlavní hře. Číslování slouží jen k odškrtávání; neoznačuje pořadí ani konkrétní lokaci.</p>
- <div class="cat">Shiv Doors · 13</div>
-<div class="item"><input type="checkbox" id="shiv1"><label for="shiv1">Shiv Door #1</label></div>
-<div class="item"><input type="checkbox" id="shiv2"><label for="shiv2">Shiv Door #2</label></div>
-<div class="item"><input type="checkbox" id="shiv3"><label for="shiv3">Shiv Door #3</label></div>
-<div class="item"><input type="checkbox" id="shiv4"><label for="shiv4">Shiv Door #4</label></div>
-<div class="item"><input type="checkbox" id="shiv5"><label for="shiv5">Shiv Door #5</label></div>
-<div class="item"><input type="checkbox" id="shiv6"><label for="shiv6">Shiv Door #6</label></div>
-<div class="item"><input type="checkbox" id="shiv7"><label for="shiv7">Shiv Door #7</label></div>
-<div class="item"><input type="checkbox" id="shiv8"><label for="shiv8">Shiv Door #8</label></div>
-<div class="item"><input type="checkbox" id="shiv9"><label for="shiv9">Shiv Door #9</label></div>
-<div class="item"><input type="checkbox" id="shiv10"><label for="shiv10">Shiv Door #10</label></div>
-<div class="item"><input type="checkbox" id="shiv11"><label for="shiv11">Shiv Door #11</label></div>
-<div class="item"><input type="checkbox" id="shiv12"><label for="shiv12">Shiv Door #12</label></div>
-<div class="item"><input type="checkbox" id="shiv13"><label for="shiv13">Shiv Door #13</label></div>
-</section>
+    <div id="chapters">
 
-<div class="note"><b>Důležité:</b> Tohle je checklist sběratelských předmětů a volitelných interakcí. Nezahrnuje bojové trofeje. Shiv Doors jsou přidané jako samostatná kategorie. V některých případech se komiks objeví v inventáři automaticky a některé artefakty se získají příběhově. Počty rozhovorů a vtipů jsou vedené samostatně.</div>
-<footer>Zdroj struktury a názvů: <a href="https://www.powerpyx.com/the-last-of-us-ps5-remake-collectibles-guide/" target="_blank" rel="noopener">PowerPyx – The Last of Us PS5 Remake Collectibles Guide</a>. Zaškrtnutí se ukládá v tomto prohlížeči.</footer>
-</main><script>
-const data = [["The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo", [["Artefakty", ["Military Pamphlet", "Boston Q.Z. Map", "Note to Brother", "Drafting Notice", "Wanted Poster", "Shipping Manifest", "Dock Note"]], ["Firefly přívěsky", ["David Michael Vigil", "Ben Glueck", "Philip Liu"]], ["Volitelné rozhovory", ["Rozhovor #1", "Rozhovor #2", "Rozhovor #3", "Rozhovor #4"]]]], ["The Outskirts · Outside / Downtown / Museum / The Capitol Building", [["Artefakty", ["Tess’ List", "Patrol Routes Map", "Evacuation Leaflet", "Field Ops Log", "Firefly Map", "Note to Derek", "Medical Pamphlet", "Firefly Orders", "Smuggler Note"]], ["Firefly přívěsky", ["Joseph Lenz", "Michael Kiper", "Melinda Davidson", "Shiyao Jiang"]], ["Volitelné rozhovory", ["Rozhovor #5", "Rozhovor #6", "Rozhovor #7", "Rozhovor #8"]], ["Další položky", ["Trezor #1", "Pracovní stůl #1"]]]], ["Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape", [["Artefakty", ["Pills Note", "Note to Bob", "Perimeter Note", "Note to Rachel", "Bill’s Map", "Fences Note", "Hunters Note", "Bombs Note", "Boy’s Diary", "Note from Frank", "Note from Frank (crumpled)"]], ["Firefly přívěsky", ["Hui Wang", "Alex Raymond Vincent", "Peter Mrozik"]], ["Tréninkové manuály", ["Shiv Sharpening"]], ["Volitelné rozhovory", ["Rozhovor #9", "Rozhovor #10", "Rozhovor #11", "Rozhovor #12", "Rozhovor #13"]], ["Další položky", ["Pracovní stůl #2", "Pracovní nářadí #1", "Trezor #2"]]]], ["Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City", [["Artefakty", ["Siphon Hose", "Tourists Manifest", "Ambush Map", "Lost Hill Note", "Traitors Flyer", "Applicant Checklist", "Abandon Zone Note", "Lost Areas Map", "Mother’s Letter", "Stash Note", "Note to Staff", "Hotel Keycard", "Fireflies Note", "Final Attack Note", "Mob Attack Note", "Truck Note", "Trial Note"]], ["Firefly přívěsky", ["Kazden Risk", "Colby Reed", "Lucas Rios"]], ["Komiksy", ["Termination Shock", "Accretion", "Deep Phase"]], ["Tréninkové manuály", ["Health Splinting", "Shiv Reinforcement", "Melee Knots", "Molotov Construction"]], ["Volitelné rozhovory", ["Rozhovor #14", "Rozhovor #15", "Rozhovor #16", "Rozhovor #17", "Rozhovor #18", "Rozhovor #19", "Rozhovor #20", "Rozhovor #21", "Rozhovor #22", "Rozhovor #23"]], ["Ellie vtipy", ["Vtipy #1", "Vtipy #2", "Vtipy #3", "Vtipy #4"]], ["Další položky", ["Pracovní stůl #3", "Pracovní stůl #4", "Pracovní stůl #5", "Pracovní nářadí #2", "Trezor #3"]]]], ["The Suburbs · Sewers / Suburbs", [["Artefakty", ["Boat Note", "Sewers Note", "Trading Note", "Rain Catcher Note", "Cornered Note", "Kid’s Drawing", "Looting Note", "Father’s Note", "Survivor’s Note", "Matchbook"]], ["Firefly přívěsky", ["Josh Scheffler", "Robert Righetti", "Eddie Fuentes", "Matthew White"]], ["Komiksy", ["Antiparticles", "Messenger Particle"]], ["Tréninkové manuály", ["Bomb Containment", "Melee Techniques"]], ["Volitelné rozhovory", ["Rozhovor #24", "Rozhovor #25", "Rozhovor #26"]], ["Ellie vtipy", ["Vtipy #5"]], ["Další položky", ["Pracovní stůl #6", "Pracovní nářadí #3", "Trezor #4"]]]], ["Tommy’s Dam · Hydroelectric Dam / Ranch House", [["Artefakty", ["Power Plant Map", "Plant Schematics"]], ["Firefly přívěsky", ["Ryan Oliverio", "Brent Pino"]], ["Komiksy", ["Foreign Element", "Zero Point"]], ["Tréninkové manuály", ["Smoke Chemistry"]], ["Volitelné rozhovory", ["Rozhovor #27", "Rozhovor #28", "Rozhovor #29", "Rozhovor #30"]], ["Další položky", ["Pracovní stůl #7"]]]], ["The University · Go Big Horns / Science Building", [["Artefakty", ["Snipers’ Nest Log", "Wall Panel Note", "UEC Campus Map", "Student’s Journal", "Newspaper Clipping", "Office Recorder", "Fungal X-Rays", "Lab Recorder", "Firefly’s Recorder"]], ["Firefly přívěsky", ["Hope Pino", "Alex Rohner", "Joe Warren", "Erik Griggs", "Sadie Pearle Hickman"]], ["Komiksy", ["Free Radicals"]], ["Tréninkové manuály", ["Health Sterilisation", "Molotov Deployment"]], ["Volitelné rozhovory", ["Rozhovor #31", "Rozhovor #32", "Rozhovor #33"]], ["Další položky", ["Pracovní stůl #8", "Pracovní stůl #9", "Pracovní nářadí #4"]]]], ["Lakeside Resort · The Hunt / Cabin Resort", [["Artefakty", ["Switchblade", "Walkman", "Sam’s Robot", "Note from Mom", "No Pun Intended: Volume Too", "To Get To The Other Side", "No Pun Intended", "Joel & Sarah Photo", "Lake Resort Map", "Meat Ledger"]], ["Firefly přívěsky", ["Travis Kristof", "Paul D. Braun"]], ["Komiksy", ["Uncertainty", "Negentropy"]], ["Tréninkové manuály", ["Smoke Shaping"]], ["Volitelné rozhovory", ["Rozhovor #34"]]]], ["Bus Depot · Highway Exit / Underground Tunnel", [["Artefakty", ["Family Photograph", "Note to Wife", "Salt Lake Q.Z. Map", "Joel & Sarah Photo (dar)"]], ["Firefly přívěsky", ["Katerina Perich", "Nicole Hoo", "Natalie Hoo"]], ["Komiksy", ["Precipitate", "Catalysis"]], ["Tréninkové manuály", ["Bomb Shrapnel"]], ["Volitelné rozhovory", ["Rozhovor #35", "Rozhovor #36", "Rozhovor #37", "Rozhovor #38", "Rozhovor #39", "Rozhovor #40"]], ["Další položky", ["Pracovní stůl #10", "Pracovní stůl #11", "Pracovní nářadí #5"]]]], ["The Firefly Lab · The Hospital", [["Artefakty", ["Surgeon’s Recorder", "Marlene’s Recorder 1", "Marlene’s Journal", "Marlene’s Recorder 2"]], ["Firefly přívěsky", ["Bryony Stewart-Seume"]]]], ["Jackson · Epilogue", [["Komiksy", ["Singularity"]]]], ["Left Behind · Back in a Flash", [["Artefakty", ["Combination Note", "Pharmacy Key", "Pharmacist’s Note", "Salon Note"]]]], ["Left Behind · Mallrats", [["Artefakty", ["Wanted Poster", "Warning Note"]], ["Volitelné rozhovory", ["Rozhovor #41", "Rozhovor #42", "Rozhovor #43", "Rozhovor #44", "Rozhovor #45", "Rozhovor #46", "Rozhovor #47", "Rozhovor #48", "Rozhovor #49", "Rozhovor #50", "Rozhovor #51", "Rozhovor #52"]]]], ["Left Behind · So Close", [["Artefakty", ["Atrium Note", "Generator Note", "Atrium Recorder", "Medical Supplies"]]]], ["Left Behind · Fun and Games", [["Artefakty", ["No Pun Intended: Volume Too (dar)", "Kitchen Note"]], ["Volitelné rozhovory", ["Rozhovor #53", "Rozhovor #54"]], ["Ellie vtipy", ["Vtipy #6"]]]], ["Left Behind · The Enemy of My Enemy", [["Artefakty", ["Crew Photo", "Duct Recorder"]]]], ["Left Behind · Escape from Liberty Gardens", [["Poznámka", ["V této části nejsou žádné sběratelské předměty."]]]]];
-const root=document.getElementById('chapters');
-let id=0;
-data.forEach((chapter,ci)=>{
- const section=document.createElement('section');section.className='chapter';
- const head=document.createElement('div');head.className='chhead';
- const h=document.createElement('h2');h.textContent=chapter[0];head.appendChild(h);
- const count=document.createElement('span');count.className='chcount';head.appendChild(count);section.appendChild(head);
- chapter[1].forEach(cat=>{
-  const label=document.createElement('div');label.className='cat';label.textContent=cat[0];section.appendChild(label);
-  cat[1].forEach(name=>{
-   id++;const row=document.createElement('div');row.className='item';
-   const cb=document.createElement('input');cb.type='checkbox';cb.id='i'+id;
-   const text=document.createElement('label');text.htmlFor=cb.id;text.textContent=name;
-   row.append(cb,text);section.appendChild(row);
-  });
- });
- root.appendChild(section);
-});
-const boxes=[...document.querySelectorAll('input[type=checkbox]')],store='tlou1-full-checklist-v1';
-try{const saved=JSON.parse(localStorage.getItem(store)||'{}');boxes.forEach(b=>b.checked=!!saved[b.id])}catch(e){}
-function update(){
- const done=boxes.filter(b=>b.checked).length,total=boxes.length,pct=Math.round(done/total*100);
- document.getElementById('done').textContent=done;document.getElementById('total').textContent=total;
- document.getElementById('pct').textContent=pct+' %';document.getElementById('fill').style.width=pct+'%';
- document.getElementById('status').textContent=done===0?'Zatím nezačato':done===total?'Všechno hotovo!':`Zbývá ${total-done} položek`;
- document.querySelectorAll('.chapter').forEach(s=>{const b=[...s.querySelectorAll('input')];s.querySelector('.chcount').textContent=`${b.filter(x=>x.checked).length}/${b.length}`;b.forEach(x=>x.closest('.item').classList.toggle('done',x.checked))});
-}
-boxes.forEach(b=>b.addEventListener('change',()=>{const s={};boxes.forEach(x=>s[x.id]=x.checked);try{localStorage.setItem(store,JSON.stringify(s))}catch(e){}update()}));
-document.getElementById('reset').onclick=()=>{if(confirm('Opravdu vynulovat celý checklist?')){boxes.forEach(b=>b.checked=false);try{localStorage.removeItem(store)}catch(e){}update()}};
-document.getElementById('print').onclick=()=>window.print();update();
-</script></body></html>
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo -->
+      <section class="chapter">
+        <div class="chhead"><h2>The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i1"><label for="i1">Military Pamphlet</label><button type="button" class="item-info-button" aria-label="Show information: Military Pamphlet">i</button>
+          <div class="item-info"><strong>Military Pamphlet</strong><div class="where">The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo · Artefacts</div><img src="https://oyster.ignimgs.com/mediawiki/apis.ign.com/the-last-of-us/3/34/The_Last_of_Us%E2%84%A2_Part_I_20220902212247.jpg?width=629&dpr=2&format=jpg&auto=webp&quality=80"><div class="where">The Quarantine Zone · Beyond the Wall</div>Automatically acquired when Joel picks up his rucksack for the first time.</div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i2"><label for="i2">Boston Q.Z. Map</label><button type="button" class="item-info-button" aria-label="Show information: Boston Q.Z. Map">i</button>
+          <div class="item-info"><strong>Boston Q.Z. Map</strong><div class="where">The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo · Artefacts</div><img src="https://oyster.ignimgs.com/mediawiki/apis.ign.com/the-last-of-us/3/34/The_Last_of_Us%E2%84%A2_Part_I_20220902212247.jpg?width=629&dpr=2&format=jpg&auto=webp&quality=80"><div class="where">The Quarantine Zone · Beyond the Wall</div>Automatically acquired when Joel picks up his rucksack for the first time.</div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i3"><label for="i3">Note to Brother</label><button type="button" class="item-info-button" aria-label="Show information : Note to Brother">i</button>
+          <div class="item-info"><strong>Note to Brother</strong><div class="where">The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo · Artefacts</div><img src="https://oyster.ignimgs.com/mediawiki/apis.ign.com/the-last-of-us/4/47/The_Last_of_Us%E2%84%A2_Part_I_20220903014528.jpg?width=629&dpr=2&format=jpg&auto=webp&quality=80"><div class="where">The Quarantine Zone · Beyond the Wall</div>After sneaking past the infected feasting on a corpse, head upstairs and, instead of crossing over the plank leading outside, take a left. Enter the door on the left side of the office and you'll arrive in a side room. It is a table at the back of the room.</div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i4"><label for="i4">Drafting Notice</label><button type="button" class="item-info-button" aria-label="Show information: Drafting Notice">i</button>
+          <div class="item-info"><strong>Drafting Notice</strong><div class="where">The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo · Artefacts</div><img src="https://oyster.ignimgs.com/mediawiki/apis.ign.com/the-last-of-us/0/00/The_Last_of_Us%E2%84%A2_Part_I_20220903021754.jpg?width=629&dpr=2&format=jpg&auto=webp&quality=80"><div class="where">The Quarantine Zone · Slums</div>After walk through an abandoned bus, follow the path until you enter a large clearing. It is on the North side.</div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i5"><label for="i5">Wanted Poster</label><button type="button" class="item-info-button" aria-label="Show information: Wanted Poster">i</button>
+          <div class="item-info"><strong>Wanted Poster</strong><div class="where">The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo · Artefacts</div><img src="https://oyster.ignimgs.com/mediawiki/apis.ign.com/the-last-of-us/4/4e/The_Last_of_Us%E2%84%A2_Part_I_20220903021814.jpg?width=629&dpr=2&format=jpg&auto=webp&quality=80"><div class="where">The Quarantine Zone · Slums</div>When you walk straight ahead from Drafting Notice, you'll find the Wanted Poster on the notice board.</div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i6"><label for="i6">Shipping Manifest</label><button type="button" class="item-info-button" aria-label="Show information: Shipping Manifest">i</button>
+          <div class="item-info"><strong>Shipping Manifest</strong><div class="where">The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo · Artefacts</div><img src="https://oyster.ignimgs.com/mediawiki/apis.ign.com/the-last-of-us/2/23/TLOU_Artifact_07.jpg?width=629&dpr=2&format=jpg&auto=webp&quality=80"><div class="where">The Quarantine Zone · Slums</div>When Joel and Tess arrive at the final Docks combat encounter, look to the left it is near sign "No fishing".</div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i7"><label for="i7">Dock Note</label><button type="button" class="item-info-button" aria-label="Show information: Dock Note">i</button>
+          <div class="item-info"><strong>Dock Note</strong><div class="where">The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo · Artefacts</div><img src="https://oyster.ignimgs.com/mediawiki/apis.ign.com/the-last-of-us/a/a3/TLOU_Artifact_08.jpg?width=629&dpr=2&format=jpg&auto=webp&quality=80"><div class="where">The Quarantine Zone · Slums</div>When Joel and Tess arrive at the final Docks combat encounter, the Docks Note is behind a blue dumpster on the west side of the inner warehouse.</div>
+        </div>
+
+        <div class="cat">Firefly pendants</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i8"><label for="i8">David Michael Vigil</label><button type="button" class="item-info-button" aria-label="Show information: David Michael Vigil">i</button>
+          <div class="item-info"><strong>David Michael Vigil</strong><div class="where">The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/kRDfPGaoU5uy3eoRU8BWFR.jpg" alt="Herní screenshot lokace přívěsku David Michael Vigil" loading="lazy"><div class="where">The Quarantine Zone · Beyond the Wall</div><p>V ložnici v opuštěném domě, u postele.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i9"><label for="i9">Ben Glueck</label><button type="button" class="item-info-button" aria-label="Show information: Ben Glueck">i</button>
+          <div class="item-info"><strong>Ben Glueck</strong><div class="where">The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/sZNVzEDYsAknrawtCyr6tR.jpg" alt="Herní screenshot lokace přívěsku Ben Glueck" loading="lazy"><div class="where">The Quarantine Zone · Beyond the Wall</div><p>Na větvi stromu na dvoře za budovou.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i10"><label for="i10">Philip Liu</label><button type="button" class="item-info-button" aria-label="Show information: Philip Liu">i</button>
+          <div class="item-info"><strong>Philip Liu</strong><div class="where">The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/kXt2UosyhhNevhbh5T3SPR.jpg" alt="Herní screenshot lokace přívěsku Philip Liu" loading="lazy"><div class="where">The Quarantine Zone · The Cargo</div><p>U těla vedle novinového stojanu po setkání s Ellie.</p></div>
+        </div>
+
+        <div class="cat">Optional Conversations</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i11"><label for="i11">Conversation #1</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #1">i</button>
+          <div class="item-info"><strong>Conversation #1</strong><div class="where">The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i12"><label for="i12">Conversation #2</label><button type="button" class="item-info-button" aria-label="Show information : Conversation #2">i</button>
+          <div class="item-info"><strong>Conversation #2</strong><div class="where">The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i13"><label for="i13">Conversation #3</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #3">i</button>
+          <div class="item-info"><strong>Conversation #3</strong><div class="where">The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i14"><label for="i14">Conversation #4</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #4">i</button>
+          <div class="item-info"><strong>Conversation #4</strong><div class="where">The Quarantine Zone · 20 Years Later / Beyond the Wall / The Slums / The Cargo · Optional conversations</div></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: The Outskirts · Outside / Downtown / Museum / The Capitol Building -->
+      <section class="chapter">
+        <div class="chhead"><h2>The Outskirts · Outside / Downtown / Museum / The Capitol Building</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i15"><label for="i15">Tess’ List</label><button type="button" class="item-info-button" aria-label="Show information: Tess’ List">i</button>
+          <div class="item-info"><strong>Tess’ List</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i16"><label for="i16">Patrol Routes Map</label><button type="button" class="item-info-button" aria-label="Show information: Patrol Routes Map">i</button>
+          <div class="item-info"><strong>Patrol Routes Map</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i17"><label for="i17">Evacuation Leaflet</label><button type="button" class="item-info-button" aria-label="Show information: Evacuation Leaflet">i</button>
+          <div class="item-info"><strong>Evacuation Leaflet</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i18"><label for="i18">Field Ops Log</label><button type="button" class="item-info-button" aria-label="Show information: Field Ops Log">i</button>
+          <div class="item-info"><strong>Field Ops Log</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i19"><label for="i19">Firefly Map</label><button type="button" class="item-info-button" aria-label="Show information: Firefly Map">i</button>
+          <div class="item-info"><strong>Firefly Map</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i20"><label for="i20">Note to Derek</label><button type="button" class="item-info-button" aria-label="Show information: Note to Derek">i</button>
+          <div class="item-info"><strong>Note to Derek</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i21"><label for="i21">Medical Pamphlet</label><button type="button" class="item-info-button" aria-label="Show information: Medical Pamphlet">i</button>
+          <div class="item-info"><strong>Medical Pamphlet</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i22"><label for="i22">Firefly Orders</label><button type="button" class="item-info-button" aria-label="Show information: Firefly Orders">i</button>
+          <div class="item-info"><strong>Firefly Orders</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i23"><label for="i23">Smuggler Note</label><button type="button" class="item-info-button" aria-label="Show information: Smuggler Note">i</button>
+          <div class="item-info"><strong>Smuggler Note</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Artefacts</div></div>
+        </div>
+
+        <div class="cat">Firefly pendants</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i24"><label for="i24">Joseph Lenz</label><button type="button" class="item-info-button" aria-label="Show information: Joseph Lenz">i</button>
+          <div class="item-info"><strong>Joseph Lenz</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/b9WH6gMemCAXBzAHa8JuiR.jpg" alt="Herní screenshot lokace přívěsku Joseph Lenz" loading="lazy"><div class="where">The Outskirts · Downtown</div><p>Na stromě v zahradě před Goldstone Building.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i25"><label for="i25">Michael Kiper</label><button type="button" class="item-info-button" aria-label="Show information: Michael Kiper">i</button>
+          <div class="item-info"><strong>Michael Kiper</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/CDXjMVuPAFMnyt6QPPP3bR.jpg" alt="Herní screenshot lokace přívěsku Michael Kiper" loading="lazy"><div class="where">The Outskirts · Museum</div><p>Ve vitríně na horním patře muzea.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i26"><label for="i26">Melinda Davidson</label><button type="button" class="item-info-button" aria-label="Show information: Melinda Davidson">i</button>
+          <div class="item-info"><strong>Melinda Davidson</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/jQ53tteKdcR7jCMwP8a2eM.jpg" alt="Herní screenshot lokace přívěsku Melinda Davidson" loading="lazy"><div class="where">The Outskirts · The Capitol Building</div><p>V altánku vlevo před budovou Kapitolu.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i27"><label for="i27">Shiyao Jiang</label><button type="button" class="item-info-button" aria-label="Show information: Shiyao Jiang">i</button>
+          <div class="item-info"><strong>Shiyao Jiang</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/2icrcVvAhvFUS3FmrPgxTM.jpg" alt="Herní screenshot lokace přívěsku Shiyao Jiang" loading="lazy"><div class="where">The Outskirts · The Capitol Building</div><p>V polici v zatopené místnosti metra.</p></div>
+        </div>
+
+        <div class="cat">Optional Conversations</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i28"><label for="i28">Conversation #5</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #5">i</button>
+          <div class="item-info"><strong>Conversation #5</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i29"><label for="i29">Conversation #6</label><button type="button" class="item-info-button" aria-label="Show information : Conversation #6">i</button>
+          <div class="item-info"><strong>Conversation #6</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i30"><label for="i30">Conversation #7</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #7">i</button>
+          <div class="item-info"><strong>Conversation #7</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i31"><label for="i31">Conversation #8</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #8">i</button>
+          <div class="item-info"><strong>Conversation #8</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Optional conversations</div></div>
+        </div>
+
+        <div class="cat">Additional Items</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i32"><label for="i32">Vault #1</label><button type="button" class="item-info-button" aria-label="Show information: Vault #1">i</button>
+          <div class="item-info"><strong>Vault #1</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Additional Items</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i33"><label for="i33">Workbench #1</label><button type="button" class="item-info-button" aria-label="Show information: Workbench #1">i</button>
+          <div class="item-info"><strong>Workbench #1</strong><div class="where">The Outskirts · Outside / Downtown / Museum / The Capitol Building · Additional Items</div></div>
+        </div>
+
+        <div class="cat">Shiv Doors</div>
+        <div class="item has-info">
+          <input type="checkbox" id="shiv1"><label for="shiv1">Shiv Door #1 (Downtown)</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Door #1 (Downtown)">i</button>
+          <div class="item-info"><strong>Shiv Door #1 (Downtown)</strong><div class="where">The Outskirts · Downtown · Shiv Doors</div><p>Po prvním útoku Clickera, kdy tě zachrání Tess, projdi místnostmi vpravo – na konci jsou bílé dveře na kudlu.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="shiv2"><label for="shiv2">Shiv Door #2 (Museum)</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Door #2 (Museum)">i</button>
+          <div class="item-info"><strong>Shiv Door #2 (Museum)</strong><div class="where">The Outskirts · Museum · Shiv Doors</div><p>Po oddělení od Ellie a Tess se protáhni pod troskami, jdi chodbou vlevo do kuchyně/kavárny a hned vpravo jsou dveře na kudlu.</p></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape -->
+      <section class="chapter">
+        <div class="chhead"><h2>Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i34"><label for="i34">Pills Note</label><button type="button" class="item-info-button" aria-label="Show information: Pills Note">i</button>
+          <div class="item-info"><strong>Pills Note</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i35"><label for="i35">Note to Bob</label><button type="button" class="item-info-button" aria-label="Show information: Note to Bob">i</button>
+          <div class="item-info"><strong>Note to Bob</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i36"><label for="i36">Perimeter Note</label><button type="button" class="item-info-button" aria-label="Show information: Perimeter Note">i</button>
+          <div class="item-info"><strong>Perimeter Note</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i37"><label for="i37">Note to Rachel</label><button type="button" class="item-info-button" aria-label="Show information: Note to Rachel">i</button>
+          <div class="item-info"><strong>Note to Rachel</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i38"><label for="i38">Bill’s Map</label><button type="button" class="item-info-button" aria-label="Show information: Bill’s Map">i</button>
+          <div class="item-info"><strong>Bill’s Map</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i39"><label for="i39">Fences Note</label><button type="button" class="item-info-button" aria-label="Show information: Fences Note">i</button>
+          <div class="item-info"><strong>Fences Note</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i40"><label for="i40">Hunters Note</label><button type="button" class="item-info-button" aria-label="Show information: Hunters Note">i</button>
+          <div class="item-info"><strong>Hunters Note</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i41"><label for="i41">Bombs Note</label><button type="button" class="item-info-button" aria-label="Show information: Bombs Note">i</button>
+          <div class="item-info"><strong>Bombs Note</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i42"><label for="i42">Boy’s Diary</label><button type="button" class="item-info-button" aria-label="Show information: Boy’s Diary">i</button>
+          <div class="item-info"><strong>Boy’s Diary</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i43"><label for="i43">Note from Frank</label><button type="button" class="item-info-button" aria-label="Show information: Note from Frank">i</button>
+          <div class="item-info"><strong>Note from Frank</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i44"><label for="i44">Note from Frank (crumpled)</label><button type="button" class="item-info-button" aria-label="Show information: Note from Frank (crumpled)">i</button>
+          <div class="item-info"><strong>Note from Frank (crumpled)</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Artefacts</div></div>
+        </div>
+
+        <div class="cat">Firefly pendants</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i45"><label for="i45">Hui Wang</label><button type="button" class="item-info-button" aria-label="Show information: Hui Wang">i</button>
+          <div class="item-info"><strong>Hui Wang</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/TaUhZfvrJsdXzpDRTVvKmM.jpg" alt="Herní screenshot lokace přívěsku Hui Wang" loading="lazy"><div class="where">Bill’s Town · The Woods</div><p>Na střeše obytného karavanu v ulici.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i46"><label for="i46">Alex Raymond Vincent</label><button type="button" class="item-info-button" aria-label="Show information: Alex Raymond Vincent">i</button>
+          <div class="item-info"><strong>Alex Raymond Vincent</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/mzSKZb3qV86gqNYcMgq3tM.jpg" alt="Herní screenshot lokace přívěsku Alex Raymond Vincent" loading="lazy"><div class="where">Bill’s Town · Safehouse</div><p>Na pouliční lampě po odchodu z úkrytu.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i47"><label for="i47">Peter Mrozik</label><button type="button" class="item-info-button" aria-label="Show information: Peter Mrozik">i</button>
+          <div class="item-info"><strong>Peter Mrozik</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/S9in3uwcDN8Pah3ZXxqzDQ.jpg" alt="Herní screenshot lokace přívěsku Peter Mrozik" loading="lazy"><div class="where">Bill’s Town · Graveyard</div><p>Na podlaze prádelny v prvním červeném domě.</p></div>
+        </div>
+
+        <div class="cat">Training Manuals</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i48"><label for="i48">Shiv Sharpening</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Sharpening">i</button>
+          <div class="item-info"><strong>Shiv Sharpening</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Training manuals</div></div>
+        </div>
+
+        <div class="cat">Optional Conversations</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i49"><label for="i49">Conversation #9</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #9">i</button>
+          <div class="item-info"><strong>Conversation #9</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i50"><label for="i50">Conversation #10</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #10">i</button>
+          <div class="item-info"><strong>Conversation #10</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i51"><label for="i51">Conversation #11</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #11">i</button>
+          <div class="item-info"><strong>Conversation #11</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i52"><label for="i52">Conversation #12</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #12">i</button>
+          <div class="item-info"><strong>Conversation #12</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i53"><label for="i53">Conversation #13</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #13">i</button>
+          <div class="item-info"><strong>Conversation #13</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Optional conversations</div></div>
+        </div>
+
+        <div class="cat">Additional Items</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i54"><label for="i54">Workbench #2</label><button type="button" class="item-info-button" aria-label="Show information: Workbench #2">i</button>
+          <div class="item-info"><strong>Workbench #2</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Additional Items</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i55"><label for="i55">Workshop Tool #1</label><button type="button" class="item-info-button" aria-label="Show information: Workshop Tool #1">i</button>
+          <div class="item-info"><strong>Workshop Tool #1</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Additional Items</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i56"><label for="i56">Vault #2</label><button type="button" class="item-info-button" aria-label="Show information: Vault #2">i</button>
+          <div class="item-info"><strong>Vault #2</strong><div class="where">Bill’s Town · The Woods / Safehouse / Graveyard / High School Escape · Additional Items</div></div>
+        </div>
+
+        <div class="cat">Shiv Doors</div>
+        <div class="item has-info">
+          <input type="checkbox" id="shiv3"><label for="shiv3">Shiv Door #3 (The Woods)</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Door #3 (The Woods)">i</button>
+          <div class="item-info"><strong>Shiv Door #3 (The Woods)</strong><div class="where">Bill’s Town · The Woods · Shiv Doors</div><p>Po průchodu lesem do městečka seskoč u budovy vlevo (před vysazením Ellie přes plot) – hned vedle jsou dveře na kudlu.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="shiv4"><label for="shiv4">Shiv Door #4 (The Woods)</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Door #4 (The Woods)">i</button>
+          <div class="item-info"><strong>Shiv Door #4 (The Woods)</strong><div class="where">Bill’s Town · The Woods · Shiv Doors</div><p>V uličce za obchodem s deskami (Record Store), kde Clicker spustí Billovu past, zahni za roh ke dveřím na kudlu.</p></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City -->
+      <section class="chapter">
+        <div class="chhead"><h2>Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i57"><label for="i57">Siphon Hose</label><button type="button" class="item-info-button" aria-label="Show information: Siphon Hose">i</button>
+          <div class="item-info"><strong>Siphon Hose</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i58"><label for="i58">Tourists Manifest</label><button type="button" class="item-info-button" aria-label="Show information: Tourists Manifest">i</button>
+          <div class="item-info"><strong>Tourists Manifest</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i59"><label for="i59">Ambush Map</label><button type="button" class="item-info-button" aria-label="Show information: Ambush Map">i</button>
+          <div class="item-info"><strong>Ambush Map</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i60"><label for="i60">Lost Hill Note</label><button type="button" class="item-info-button" aria-label="Show information: Lost Hill Note">i</button>
+          <div class="item-info"><strong>Lost Hill Note</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i61"><label for="i61">Traitors Flyer</label><button type="button" class="item-info-button" aria-label="Show information: Traitors Flyer">i</button>
+          <div class="item-info"><strong>Traitors Flyer</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i62"><label for="i62">Applicant Checklist</label><button type="button" class="item-info-button" aria-label="Show information: Applicant Checklist">i</button>
+          <div class="item-info"><strong>Applicant Checklist</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i63"><label for="i63">Abandon Zone Note</label><button type="button" class="item-info-button" aria-label="Show information: Abandon Zone Note">i</button>
+          <div class="item-info"><strong>Abandon Zone Note</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i64"><label for="i64">Lost Areas Map</label><button type="button" class="item-info-button" aria-label="Show information: Lost Areas Map">i</button>
+          <div class="item-info"><strong>Lost Areas Map</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i65"><label for="i65">Mother’s Letter</label><button type="button" class="item-info-button" aria-label="Show information: Mother’s Letter">i</button>
+          <div class="item-info"><strong>Mother’s Letter</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i66"><label for="i66">Stash Note</label><button type="button" class="item-info-button" aria-label="Show information: Stash Note">i</button>
+          <div class="item-info"><strong>Stash Note</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i67"><label for="i67">Note to Staff</label><button type="button" class="item-info-button" aria-label="Show information: Note to Staff">i</button>
+          <div class="item-info"><strong>Note to Staff</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i68"><label for="i68">Hotel Keycard</label><button type="button" class="item-info-button" aria-label="Show information: Hotel Keycard">i</button>
+          <div class="item-info"><strong>Hotel Keycard</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i69"><label for="i69">Fireflies Note</label><button type="button" class="item-info-button" aria-label="Show information: Fireflies Note">i</button>
+          <div class="item-info"><strong>Fireflies Note</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i70"><label for="i70">Final Attack Note</label><button type="button" class="item-info-button" aria-label="Show information: Final Attack Note">i</button>
+          <div class="item-info"><strong>Final Attack Note</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i71"><label for="i71">Mob Attack Note</label><button type="button" class="item-info-button" aria-label="Show information: Mob Attack Note">i</button>
+          <div class="item-info"><strong>Mob Attack Note</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i72"><label for="i72">Truck Note</label><button type="button" class="item-info-button" aria-label="Show information: Truck Note">i</button>
+          <div class="item-info"><strong>Truck Note</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i73"><label for="i73">Trial Note</label><button type="button" class="item-info-button" aria-label="Show information: Trial Note">i</button>
+          <div class="item-info"><strong>Trial Note</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Artefacts</div></div>
+        </div>
+
+        <div class="cat">Firefly Pendants</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i74"><label for="i74">Kazden Risk</label><button type="button" class="item-info-button" aria-label="Show information: Kazden Risk">i</button>
+          <div class="item-info"><strong>Kazden Risk</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/6g5GTR9cXXpCwe8o5nQazM.jpg" alt="Herní screenshot lokace přívěsku Kazden Risk" loading="lazy"><div class="where">Pittsburgh · Alone and Forsaken</div><p>V zadní části úzké uličky za dřevěnou skříní.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i75"><label for="i75">Colby Reed</label><button type="button" class="item-info-button" aria-label="Show information: Colby Reed">i</button>
+          <div class="item-info"><strong>Colby Reed</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/zbeQcohSeaFYTrwQjdkD7N.jpg" alt="Herní screenshot lokace přívěsku Colby Reed" loading="lazy"><div class="where">Pittsburgh · Hotel Lobby</div><p>Na zemi v kabince dámských toalet.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i76"><label for="i76">Lucas Rios</label><button type="button" class="item-info-button" aria-label="Show information: Lucas Rios">i</button>
+          <div class="item-info"><strong>Lucas Rios</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/YTDDL7r5MKrzPvqGY36NEN.jpg" alt="Herní screenshot lokace přívěsku Lucas Rios" loading="lazy"><div class="where">Pittsburgh · Escape the City</div><p>V kabince toalety v budově před úkrytem Henryho.</p></div>
+        </div>
+
+        <div class="cat">Comics</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i77"><label for="i77">Termination Shock</label><button type="button" class="item-info-button" aria-label="Show information: Termination Shock">i</button>
+          <div class="item-info"><strong>Termination Shock</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Comics</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i78"><label for="i78">Accretion</label><button type="button" class="item-info-button" aria-label="Show information: Accretion">i</button>
+          <div class="item-info"><strong>Accretion</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Comics</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i79"><label for="i79">Deep Phase</label><button type="button" class="item-info-button" aria-label="Show information: Deep Phase">i</button>
+          <div class="item-info"><strong>Deep Phase</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Comics</div></div>
+        </div>
+
+        <div class="cat">Training Manuals</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i80"><label for="i80">Health Splinting</label><button type="button" class="item-info-button" aria-label="Show information: Health Splinting">i</button>
+          <div class="item-info"><strong>Health Splinting</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Training manuals</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i81"><label for="i81">Shiv Reinforcement</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Reinforcement">i</button>
+          <div class="item-info"><strong>Shiv Reinforcement</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Training manuals</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i82"><label for="i82">Melee Knots</label><button type="button" class="item-info-button" aria-label="Show information: Melee Knots">i</button>
+          <div class="item-info"><strong>Melee Knots</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Training manuals</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i83"><label for="i83">Molotov Construction</label><button type="button" class="item-info-button" aria-label="Show information: Molotov Construction">i</button>
+          <div class="item-info"><strong>Molotov Construction</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Training manuals</div></div>
+        </div>
+
+        <div class="cat">Optional Conversations</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i84"><label for="i84">Conversation #14</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #14">i</button>
+          <div class="item-info"><strong>Conversation #14</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Optional Conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i85"><label for="i85">Conversation #15</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #15">i</button>
+          <div class="item-info"><strong>Conversation #15</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Optional Conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i86"><label for="i86">Conversation #16</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #16">i</button>
+          <div class="item-info"><strong>Conversation #16</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Optional Conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i87"><label for="i87">Conversation #17</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #17">i</button>
+          <div class="item-info"><strong>Conversation #17</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Optional Conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i88"><label for="i88">Conversation #18</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #18">i</button>
+          <div class="item-info"><strong>Conversation #18</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Optional Conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i89"><label for="i89">Conversation #19</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #19">i</button>
+          <div class="item-info"><strong>Conversation #19</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Optional Conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i90"><label for="i90">Conversation #20</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #20">i</button>
+          <div class="item-info"><strong>Conversation #20</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Optional Conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i91"><label for="i91">Conversation #21</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #21">i</button>
+          <div class="item-info"><strong>Conversation #21</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Optional Conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i92"><label for="i92">Conversation #22</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #22">i</button>
+          <div class="item-info"><strong>Conversation #22</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Optional Conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i93"><label for="i93">Conversation #23</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #23">i</button>
+          <div class="item-info"><strong>Conversation #23</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Optional Conversations</div></div>
+        </div>
+
+        <div class="cat">Ellie's jokes</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i94"><label for="i94">Jokes #1</label><button type="button" class="item-info-button" aria-label="Show information: Jokes #1">i</button>
+          <div class="item-info"><strong>Jokes #1</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Ellie's jokes</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i95"><label for="i95">Jokes #2</label><button type="button" class="item-info-button" aria-label="Show information: Jokes #2">i</button>
+          <div class="item-info"><strong>Jokes #2</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Ellie's jokes</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i96"><label for="i96">Jokes #3</label><button type="button" class="item-info-button" aria-label="Show information: Jokes #3">i</button>
+          <div class="item-info"><strong>Jokes #3</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Ellie's jokes</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i97"><label for="i97">Jokes #4</label><button type="button" class="item-info-button" aria-label="Show information: Jokes #4">i</button>
+          <div class="item-info"><strong>Jokes #4</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Ellie's jokes</div></div>
+        </div>
+
+        <div class="cat">Additional items</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i98"><label for="i98">Workbench #3</label><button type="button" class="item-info-button" aria-label="Show information: Workbench #3">i</button>
+          <div class="item-info"><strong>Workbench #3</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Additional items</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i99"><label for="i99">Workbench #4</label><button type="button" class="item-info-button" aria-label="Show information: Workbench #4">i</button>
+          <div class="item-info"><strong>Workbench #4</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Additional items</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i100"><label for="i100">Workbench #5</label><button type="button" class="item-info-button" aria-label="Show information: Workbench #5">i</button>
+          <div class="item-info"><strong>Workbench #5</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Additional items</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i101"><label for="i101">Work tools #2</label><button type="button" class="item-info-button" aria-label="Show information: Work tools #2">i</button>
+          <div class="item-info"><strong>Work tools #2</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Additional items</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i102"><label for="i102">Safe #3</label><button type="button" class="item-info-button" aria-label="Show information: Safe #3">i</button>
+          <div class="item-info"><strong>Safe #3</strong><div class="where">Pittsburgh · Alone and Forsaken / Hotel Lobby / Financial District / Escape the City · Additional items</div></div>
+        </div>
+
+        <div class="cat">Shiv Doors</div>
+        <div class="item has-info">
+          <input type="checkbox" id="shiv5"><label for="shiv5">Shiv Door #5 (Alone and Forsaken)</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Door #5 (Alone and Forsaken)">i</button>
+          <div class="item-info"><strong>Shiv Door #5 (Alone and Forsaken)</strong><div class="where">Pittsburgh · Alone and Forsaken · Shiv Doors</div><p>V horním patře knihkupectví (Kingston Bookstore) v zadní části kavárny Rivers Cafe vpravo od pultu.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="shiv6"><label for="shiv6">Shiv Door #6 (Alone and Forsaken)</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Door #6 (Alone and Forsaken)">i</button>
+          <div class="item-info"><strong>Shiv Door #6 (Alone and Forsaken)</strong><div class="where">Pittsburgh · Alone and Forsaken · Shiv Doors</div><p>Hned po opuštění knihkupectví, když se Joel schová za žlutý taxík před lovci s prknem, otoč se doleva ke dveřím s červeným X.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="shiv7"><label for="shiv7">Shiv Door #7 (Financial District)</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Door #7 (Financial District)">i</button>
+          <div class="item-info"><strong>Shiv Door #7 (Financial District)</strong><div class="where">Pittsburgh · Financial District · Shiv Doors</div><p>V zadní místnosti budovy banky / Rations Depot (HS&amp;L Credit Union) po přestřelce na křižovatce.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="shiv8"><label for="shiv8">Shiv Door #8 (Escape the City)</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Door #8 (Escape the City)">i</button>
+          <div class="item-info"><strong>Shiv Door #8 (Escape the City)</strong><div class="where">Pittsburgh · Escape the City · Shiv Doors</div><p>Po setkání s Henrym a Samem vyjdi na chodbu a sejdi o jedno patro níž po schodech – dveře jsou přímo naproti schodišti.</p></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: The Suburbs · Sewers / Suburbs -->
+      <section class="chapter">
+        <div class="chhead"><h2>The Suburbs · Sewers / Suburbs</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i103"><label for="i103">Boat Note</label><button type="button" class="item-info-button" aria-label="Show information: Boat Note">i</button>
+          <div class="item-info"><strong>Boat Note</strong><div class="where">The Suburbs · Sewers / Suburbs · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i104"><label for="i104">Sewers Note</label><button type="button" class="item-info-button" aria-label="Show information: Sewers Note">i</button>
+          <div class="item-info"><strong>Sewers Note</strong><div class="where">The Suburbs · Sewers / Suburbs · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i105"><label for="i105">Trading Note</label><button type="button" class="item-info-button" aria-label="Show information: Trading Note">i</button>
+          <div class="item-info"><strong>Trading Note</strong><div class="where">The Suburbs · Sewers / Suburbs · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i106"><label for="i106">Rain Catcher Note</label><button type="button" class="item-info-button" aria-label="Show information: Rain Catcher Note">i</button>
+          <div class="item-info"><strong>Rain Catcher Note</strong><div class="where">The Suburbs · Sewers / Suburbs · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i107"><label for="i107">Cornered Note</label><button type="button" class="item-info-button" aria-label="Show information: Cornered Note">i</button>
+          <div class="item-info"><strong>Cornered Note</strong><div class="where">The Suburbs · Sewers / Suburbs · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i108"><label for="i108">Kid’s Drawing</label><button type="button" class="item-info-button" aria-label="Show information: Kid’s Drawing">i</button>
+          <div class="item-info"><strong>Kid’s Drawing</strong><div class="where">The Suburbs · Sewers / Suburbs · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i109"><label for="i109">Looting Note</label><button type="button" class="item-info-button" aria-label="Show information: Looting Note">i</button>
+          <div class="item-info"><strong>Looting Note</strong><div class="where">The Suburbs · Sewers / Suburbs · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i110"><label for="i110">Father’s Note</label><button type="button" class="item-info-button" aria-label="Show information: Father’s Note">i</button>
+          <div class="item-info"><strong>Father’s Note</strong><div class="where">The Suburbs · Sewers / Suburbs · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i111"><label for="i111">Survivor’s Note</label><button type="button" class="item-info-button" aria-label="Show information: Survivor’s Note">i</button>
+          <div class="item-info"><strong>Survivor’s Note</strong><div class="where">The Suburbs · Sewers / Suburbs · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i112"><label for="i112">Matchbook</label><button type="button" class="item-info-button" aria-label="Show information: Matchbook">i</button>
+          <div class="item-info"><strong>Matchbook</strong><div class="where">The Suburbs · Sewers / Suburbs · Artefacts</div></div>
+        </div>
+
+        <div class="cat">Firefly Pendants</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i113"><label for="i113">Josh Scheffler</label><button type="button" class="item-info-button" aria-label="Show information: Josh Scheffler">i</button>
+          <div class="item-info"><strong>Josh Scheffler</strong><div class="where">The Suburbs · Sewers / Suburbs · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/LN7qoYSMnEeasF9egEabQN.jpg" alt="Herní screenshot lokace přívěsku Josh Scheffler" loading="lazy"><div class="where">The Suburbs · Sewers</div><p>V trupu opuštěné lodi na pláži.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i114"><label for="i114">Robert Righetti</label><button type="button" class="item-info-button" aria-label="Show information: Robert Righetti">i</button>
+          <div class="item-info"><strong>Robert Righetti</strong><div class="where">The Suburbs · Sewers / Suburbs · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/kaKbpHcgDvvaUWN5H7e2YN.jpg" alt="Herní screenshot lokace přívěsku Robert Righetti" loading="lazy"><div class="where">The Suburbs · Sewers</div><p>V bočním odvodňovacím tunelu u vstupu do kanalizace.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i115"><label for="i115">Eddie Fuentes</label><button type="button" class="item-info-button" aria-label="Show information: Eddie Fuentes">i</button>
+          <div class="item-info"><strong>Eddie Fuentes</strong><div class="where">The Suburbs · Sewers / Suburbs · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/bGCo9wDbNyrFRs4GLbxRkQ.jpg" alt="Herní screenshot lokace přívěsku Eddie Fuentes" loading="lazy"><div class="where">The Suburbs · Sewers</div><p>Pod hladinou u potopeného auta v kanalizaci.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i116"><label for="i116">Matthew White</label><button type="button" class="item-info-button" aria-label="Show information: Matthew White">i</button>
+          <div class="item-info"><strong>Matthew White</strong><div class="where">The Suburbs · Sewers / Suburbs · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/zazoNeRwCfyLYAZpdNE4fN.jpg" alt="Herní screenshot lokace přívěsku Matthew White" loading="lazy"><div class="where">The Suburbs · Suburbs</div><p>Visí na stromě v zahradě u konce ulice.</p></div>
+        </div>
+
+        <div class="cat">Comics</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i117"><label for="i117">Antiparticles</label><button type="button" class="item-info-button" aria-label="Show information: Antiparticles">i</button>
+          <div class="item-info"><strong>Antiparticles</strong><div class="where">The Suburbs · Sewers / Suburbs · Comics</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i118"><label for="i118">Messenger Particle</label><button type="button" class="item-info-button" aria-label="Show information: Messenger Particle">i</button>
+          <div class="item-info"><strong>Messenger Particle</strong><div class="where">The Suburbs · Sewers / Suburbs · Comics</div></div>
+        </div>
+
+        <div class="cat">Training manuals</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i119"><label for="i119">Bomb Containment</label><button type="button" class="item-info-button" aria-label="Show information: Bomb Containment">i</button>
+          <div class="item-info"><strong>Bomb Containment</strong><div class="where">The Suburbs · Sewers / Suburbs · Training manuals</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i120"><label for="i120">Melee Techniques</label><button type="button" class="item-info-button" aria-label="Show information: Melee Techniques">i</button>
+          <div class="item-info"><strong>Melee Techniques</strong><div class="where">The Suburbs · Sewers / Suburbs · Training manuals</div></div>
+        </div>
+
+        <div class="cat">Optional conversations</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i121"><label for="i121">Conversation #24</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #24">i</button>
+          <div class="item-info"><strong>Conversation #24</strong><div class="where">The Suburbs · Sewers / Suburbs · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i122"><label for="i122">Conversation #25</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #25">i</button>
+          <div class="item-info"><strong>Conversation #25</strong><div class="where">The Suburbs · Sewers / Suburbs · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i123"><label for="i123">Conversation #26</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #26">i</button>
+          <div class="item-info"><strong>Conversation #26</strong><div class="where">The Suburbs · Sewers / Suburbs · Optional conversations</div></div>
+        </div>
+
+        <div class="cat">Ellie's jokes</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i124"><label for="i124">Vtipy #5</label><button type="button" class="item-info-button" aria-label="Show information: Vtipy #5">i</button>
+          <div class="item-info"><strong>Vtipy #5</strong><div class="where">The Suburbs · Sewers / Suburbs · Ellie's jokes</div></div>
+        </div>
+
+        <div class="cat">Additional items</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i125"><label for="i125">Workbench #6</label><button type="button" class="item-info-button" aria-label="Show information: Workbench #6">i</button>
+          <div class="item-info"><strong>Workbench #6</strong><div class="where">The Suburbs · Sewers / Suburbs · Additional items</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i126"><label for="i126">Pracovní nářadí #3</label><button type="button" class="item-info-button" aria-label="Show information: Pracovní nářadí #3">i</button>
+          <div class="item-info"><strong>Pracovní nářadí #3</strong><div class="where">The Suburbs · Sewers / Suburbs · Additional items</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i127"><label for="i127">Trezor #4</label><button type="button" class="item-info-button" aria-label="Show information: Trezor #4">i</button>
+          <div class="item-info"><strong>Trezor #4</strong><div class="where">The Suburbs · Sewers / Suburbs · Additional items</div></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: Tommy’s Dam · Hydroelectric Dam / Ranch House -->
+      <section class="chapter">
+        <div class="chhead"><h2>Tommy’s Dam · Hydroelectric Dam / Ranch House</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i128"><label for="i128">Power Plant Map</label><button type="button" class="item-info-button" aria-label="Show information: Power Plant Map">i</button>
+          <div class="item-info"><strong>Power Plant Map</strong><div class="where">Tommy’s Dam · Hydroelectric Dam / Ranch House · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i129"><label for="i129">Plant Schematics</label><button type="button" class="item-info-button" aria-label="Show information: Plant Schematics">i</button>
+          <div class="item-info"><strong>Plant Schematics</strong><div class="where">Tommy’s Dam · Hydroelectric Dam / Ranch House · Artefacts</div></div>
+        </div>
+
+        <div class="cat">Firefly Pendants</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i130"><label for="i130">Ryan Oliverio</label><button type="button" class="item-info-button" aria-label="Show information: Ryan Oliverio">i</button>
+          <div class="item-info"><strong>Ryan Oliverio</strong><div class="where">Tommy’s Dam · Hydroelectric Dam / Ranch House · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/PagAVSbXtD5oTYkF9YFT3R.jpg" alt="Herní screenshot lokace přívěsku Ryan Oliverio" loading="lazy"><div class="where">Tommy’s Dam · Hydroelectric Dam</div><p>V malé technické místnosti mezi turbínami.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i131"><label for="i131">Brent Pino</label><button type="button" class="item-info-button" aria-label="Show information: Brent Pino">i</button>
+          <div class="item-info"><strong>Brent Pino</strong><div class="where">Tommy’s Dam · Hydroelectric Dam / Ranch House · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/xXmfvaT74ydnk2jtq4P3oN.jpg" alt="Herní screenshot lokace přívěsku Brent Pino" loading="lazy"><div class="where">Tommy’s Dam · Ranch House</div><p>Na psacím stole v zadní pravé místnosti přízemí.</p></div>
+        </div>
+
+        <div class="cat">Comics</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i132"><label for="i132">Foreign Element</label><button type="button" class="item-info-button" aria-label="Show information: Foreign Element">i</button>
+          <div class="item-info"><strong>Foreign Element</strong><div class="where">Tommy’s Dam · Hydroelectric Dam / Ranch House · Comics</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i133"><label for="i133">Zero Point</label><button type="button" class="item-info-button" aria-label="Show information: Zero Point">i</button>
+          <div class="item-info"><strong>Zero Point</strong><div class="where">Tommy’s Dam · Hydroelectric Dam / Ranch House · Comics</div></div>
+        </div>
+
+        <div class="cat">Training manuals</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i134"><label for="i134">Smoke Chemistry</label><button type="button" class="item-info-button" aria-label="Show information: Smoke Chemistry">i</button>
+          <div class="item-info"><strong>Smoke Chemistry</strong><div class="where">Tommy’s Dam · Hydroelectric Dam / Ranch House · Training manuals</div></div>
+        </div>
+
+        <div class="cat">Optional conversations</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i135"><label for="i135">Conversation #27</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #27">i</button>
+          <div class="item-info"><strong>Conversation #27</strong><div class="where">Tommy’s Dam · Hydroelectric Dam / Ranch House · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i136"><label for="i136">Conversation #28</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #28">i</button>
+          <div class="item-info"><strong>Conversation #28</strong><div class="where">Tommy’s Dam · Hydroelectric Dam / Ranch House · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i137"><label for="i137">Conversation #29</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #29">i</button>
+          <div class="item-info"><strong>Conversation #29</strong><div class="where">Tommy’s Dam · Hydroelectric Dam / Ranch House · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i138"><label for="i138">Conversation #30</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #30">i</button>
+          <div class="item-info"><strong>Conversation #30</strong><div class="where">Tommy’s Dam · Hydroelectric Dam / Ranch House · Optional conversations</div></div>
+        </div>
+
+        <div class="cat">Additional items</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i139"><label for="i139">Workbench #7</label><button type="button" class="item-info-button" aria-label="Show information: Workbench #7">i</button>
+          <div class="item-info"><strong>Workbench #7</strong><div class="where">Tommy’s Dam · Hydroelectric Dam / Ranch House · Additional items</div></div>
+        </div>
+
+        <div class="cat">Shiv Doors </div>
+        <div class="item has-info">
+          <input type="checkbox" id="shiv9"><label for="shiv9">Shiv Door #9 (Hydroelectric Dam)</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Door #9 (Hydroelectric Dam)">i</button>
+          <div class="item-info"><strong>Shiv Door #9 (Hydroelectric Dam)</strong><div class="where">Tommy’s Dam · Hydroelectric Dam · Shiv Doors</div><p>U vodní elektrárny na konci schodiště vpravo od ventilu, kterým se zvedá lávka přes vodu.</p></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: The University · Go Big Horns / Science Building -->
+      <section class="chapter">
+        <div class="chhead"><h2>The University · Go Big Horns / Science Building</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i140"><label for="i140">Snipers’ Nest Log</label><button type="button" class="item-info-button" aria-label="Show information: Snipers’ Nest Log">i</button>
+          <div class="item-info"><strong>Snipers’ Nest Log</strong><div class="where">The University · Go Big Horns / Science Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i141"><label for="i141">Wall Panel Note</label><button type="button" class="item-info-button" aria-label="Show information: Wall Panel Note">i</button>
+          <div class="item-info"><strong>Wall Panel Note</strong><div class="where">The University · Go Big Horns / Science Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i142"><label for="i142">UEC Campus Map</label><button type="button" class="item-info-button" aria-label="Show information: UEC Campus Map">i</button>
+          <div class="item-info"><strong>UEC Campus Map</strong><div class="where">The University · Go Big Horns / Science Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i143"><label for="i143">Student’s Journal</label><button type="button" class="item-info-button" aria-label="Show information: Student’s Journal">i</button>
+          <div class="item-info"><strong>Student’s Journal</strong><div class="where">The University · Go Big Horns / Science Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i144"><label for="i144">Newspaper Clipping</label><button type="button" class="item-info-button" aria-label="Show information: Newspaper Clipping">i</button>
+          <div class="item-info"><strong>Newspaper Clipping</strong><div class="where">The University · Go Big Horns / Science Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i145"><label for="i145">Office Recorder</label><button type="button" class="item-info-button" aria-label="Show information: Office Recorder">i</button>
+          <div class="item-info"><strong>Office Recorder</strong><div class="where">The University · Go Big Horns / Science Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i146"><label for="i146">Fungal X-Rays</label><button type="button" class="item-info-button" aria-label="Show information: Fungal X-Rays">i</button>
+          <div class="item-info"><strong>Fungal X-Rays</strong><div class="where">The University · Go Big Horns / Science Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i147"><label for="i147">Lab Recorder</label><button type="button" class="item-info-button" aria-label="Show information: Lab Recorder">i</button>
+          <div class="item-info"><strong>Lab Recorder</strong><div class="where">The University · Go Big Horns / Science Building · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i148"><label for="i148">Firefly’s Recorder</label><button type="button" class="item-info-button" aria-label="Show information: Firefly’s Recorder">i</button>
+          <div class="item-info"><strong>Firefly’s Recorder</strong><div class="where">The University · Go Big Horns / Science Building · Artefacts</div></div>
+        </div>
+
+        <div class="cat">Firefly Pendants</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i149"><label for="i149">Hope Pino</label><button type="button" class="item-info-button" aria-label="Show information: Hope Pino">i</button>
+          <div class="item-info"><strong>Hope Pino</strong><div class="where">The University · Go Big Horns / Science Building · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/ZagCKdsBXVjXoaxkdEkXNQ.jpg" alt="Herní screenshot lokace přívěsku Hope Pino" loading="lazy"><div class="where">The University · Go Big Horns</div><p>Visí na stromě na konci pravé cesty za schody.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i150"><label for="i150">Alex Rohner</label><button type="button" class="item-info-button" aria-label="Show information: Alex Rohner">i</button>
+          <div class="item-info"><strong>Alex Rohner</strong><div class="where">The University · Go Big Horns / Science Building · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/aupGk8L3qV8z2e7RbbrouN.jpg" alt="Herní screenshot lokace přívěsku Alex Rohner" loading="lazy"><div class="where">The University · Go Big Horns</div><p>Na stole v malé místnosti za poškozeným oknem.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i151"><label for="i151">Joe Warren</label><button type="button" class="item-info-button" aria-label="Show information: Joe Warren">i</button>
+          <div class="item-info"><strong>Joe Warren</strong><div class="where">The University · Go Big Horns / Science Building · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/DuSeSeCqKsrBgSSFCiZ2tQ.jpg" alt="Herní screenshot lokace přívěsku Joe Warren" loading="lazy"><div class="where">The University · Go Big Horns</div><p>Získáš ho po souboji v univerzitní koleji.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i152"><label for="i152">Erik Griggs</label><button type="button" class="item-info-button" aria-label="Show information: Erik Griggs">i</button>
+          <div class="item-info"><strong>Erik Griggs</strong><div class="where">The University · Go Big Horns / Science Building · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/x8gjJxfzDR8Xft2kbjSw2P.jpg" alt="Herní screenshot lokace přívěsku Erik Griggs" loading="lazy"><div class="where">The University · Science Building</div><p>Na stole v zadním stanu před vědeckou budovou.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i153"><label for="i153">Sadie Pearle Hickman</label><button type="button" class="item-info-button" aria-label="Show information: Sadie Pearle Hickman">i</button>
+          <div class="item-info"><strong>Sadie Pearle Hickman</strong><div class="where">The University · Go Big Horns / Science Building · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/zdaMQUH4Lzsi4xvY4CXF9P.jpg" alt="Herní screenshot lokace přívěsku Sadie Pearle Hickman" loading="lazy"><div class="where">The University · Science Building</div><p>Na polici v zadní části místnosti s opicemi.</p></div>
+        </div>
+
+        <div class="cat">Comics</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i154"><label for="i154">Free Radicals</label><button type="button" class="item-info-button" aria-label="Show information: Free Radicals">i</button>
+          <div class="item-info"><strong>Free Radicals</strong><div class="where">The University · Go Big Horns / Science Building · Comics</div></div>
+        </div>
+
+        <div class="cat">Training manuals</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i155"><label for="i155">Health Sterilisation</label><button type="button" class="item-info-button" aria-label="Show information: Health Sterilisation">i</button>
+          <div class="item-info"><strong>Health Sterilisation</strong><div class="where">The University · Go Big Horns / Science Building · Training manuals</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i156"><label for="i156">Molotov Deployment</label><button type="button" class="item-info-button" aria-label="Show information: Molotov Deployment">i</button>
+          <div class="item-info"><strong>Molotov Deployment</strong><div class="where">The University · Go Big Horns / Science Building · Training manuals</div></div>
+        </div>
+
+        <div class="cat">Optional conversations</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i157"><label for="i157">Conversation #31</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #31">i</button>
+          <div class="item-info"><strong>Conversation #31</strong><div class="where">The University · Go Big Horns / Science Building · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i158"><label for="i158">Conversation #32</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #32">i</button>
+          <div class="item-info"><strong>Conversation #32</strong><div class="where">The University · Go Big Horns / Science Building · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i159"><label for="i159">Conversation #33</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #33">i</button>
+          <div class="item-info"><strong>Conversation #33</strong><div class="where">The University · Go Big Horns / Science Building · Optional conversations</div></div>
+        </div>
+
+        <div class="cat">Additional items</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i160"><label for="i160">Workbench #8</label><button type="button" class="item-info-button" aria-label="Show information: Workbench #8">i</button>
+          <div class="item-info"><strong>Workbench #8</strong><div class="where">The University · Go Big Horns / Science Building · Additional items</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i161"><label for="i161">Workbench #9</label><button type="button" class="item-info-button" aria-label="Show information: Workbench #9">i</button>
+          <div class="item-info"><strong>Workbench #9</strong><div class="where">The University · Go Big Horns / Science Building · Additional items</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i162"><label for="i162">Pracovní nářadí #4</label><button type="button" class="item-info-button" aria-label="Show information: Pracovní nářadí #4">i</button>
+          <div class="item-info"><strong>Pracovní nářadí #4</strong><div class="where">The University · Go Big Horns / Science Building · Additional items</div></div>
+        </div>
+
+        <div class="cat">Shiv Doors </div>
+        <div class="item has-info">
+          <input type="checkbox" id="shiv10"><label for="shiv10">Shiv Door #10 (Science Building)</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Door #10 (Science Building)">i</button>
+          <div class="item-info"><strong>Shiv Door #10 (Science Building)</strong><div class="where">The University · Science Building · Shiv Doors</div><p>Po vylezení do vědecké budovy přes náklaďák dojdi až na samý konec dlouhé chodby vpravo (místnost Lecture Room / 205).</p></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: Lakeside Resort · The Hunt / Cabin Resort -->
+      <section class="chapter">
+        <div class="chhead"><h2>Lakeside Resort · The Hunt / Cabin Resort</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i163"><label for="i163">Switchblade</label><button type="button" class="item-info-button" aria-label="Show information: Switchblade">i</button>
+          <div class="item-info"><strong>Switchblade</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i164"><label for="i164">Walkman</label><button type="button" class="item-info-button" aria-label="Show information: Walkman">i</button>
+          <div class="item-info"><strong>Walkman</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i165"><label for="i165">Sam’s Robot</label><button type="button" class="item-info-button" aria-label="Show information: Sam’s Robot">i</button>
+          <div class="item-info"><strong>Sam’s Robot</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i166"><label for="i166">Note from Mom</label><button type="button" class="item-info-button" aria-label="Show information: Note from Mom">i</button>
+          <div class="item-info"><strong>Note from Mom</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i167"><label for="i167">No Pun Intended: Volume Too</label><button type="button" class="item-info-button" aria-label="Show information: No Pun Intended: Volume Too">i</button>
+          <div class="item-info"><strong>No Pun Intended: Volume Too</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i168"><label for="i168">To Get To The Other Side</label><button type="button" class="item-info-button" aria-label="Show information: To Get To The Other Side">i</button>
+          <div class="item-info"><strong>To Get To The Other Side</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i169"><label for="i169">No Pun Intended</label><button type="button" class="item-info-button" aria-label="Show information: No Pun Intended">i</button>
+          <div class="item-info"><strong>No Pun Intended</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i170"><label for="i170">Joel &amp; Sarah Photo</label><button type="button" class="item-info-button" aria-label="Show information: Joel &amp; Sarah Photo">i</button>
+          <div class="item-info"><strong>Joel &amp; Sarah Photo</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i171"><label for="i171">Lake Resort Map</label><button type="button" class="item-info-button" aria-label="Show information: Lake Resort Map">i</button>
+          <div class="item-info"><strong>Lake Resort Map</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i172"><label for="i172">Meat Ledger</label><button type="button" class="item-info-button" aria-label="Show information: Meat Ledger">i</button>
+          <div class="item-info"><strong>Meat Ledger</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Artefacts</div></div>
+        </div>
+
+        <div class="cat">Firefly Pendants</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i173"><label for="i173">Travis Kristof</label><button type="button" class="item-info-button" aria-label="Show information: Travis Kristof">i</button>
+          <div class="item-info"><strong>Travis Kristof</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/kwYo9Xjbrrewa5StkAgtmP.jpg" alt="Herní screenshot lokace přívěsku Travis Kristof" loading="lazy"><div class="where">Lakeside Resort · The Hunt</div><p>Na bedně v malé boční místnosti u lávek.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i174"><label for="i174">Paul D. Braun</label><button type="button" class="item-info-button" aria-label="Show information: Paul D. Braun">i</button>
+          <div class="item-info"><strong>Paul D. Braun</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/m6ePFHeQW2SbwaNaY7BZHP.jpg" alt="Herní screenshot lokace přívěsku Paul D. Braun" loading="lazy"><div class="where">Lakeside Resort · Cabin Resort</div><p>Na lavičce v altánku vedle domu.</p></div>
+        </div>
+
+        <div class="cat">Comics</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i175"><label for="i175">Uncertainty</label><button type="button" class="item-info-button" aria-label="Show information: Uncertainty">i</button>
+          <div class="item-info"><strong>Uncertainty</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Comics</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i176"><label for="i176">Negentropy</label><button type="button" class="item-info-button" aria-label="Show information: Negentropy">i</button>
+          <div class="item-info"><strong>Negentropy</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Comics</div></div>
+        </div>
+
+        <div class="cat">Training manuals</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i177"><label for="i177">Smoke Shaping</label><button type="button" class="item-info-button" aria-label="Show information: Smoke Shaping">i</button>
+          <div class="item-info"><strong>Smoke Shaping</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Training manuals</div></div>
+        </div>
+
+        <div class="cat">Optional conversations</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i178"><label for="i178">Conversation #34</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #34">i</button>
+          <div class="item-info"><strong>Conversation #34</strong><div class="where">Lakeside Resort · The Hunt / Cabin Resort · Optional conversations</div></div>
+        </div>
+
+        <div class="cat">Shiv Doors </div>
+        <div class="item has-info">
+          <input type="checkbox" id="shiv11"><label for="shiv11">Shiv Door #11 (Cabin Resort)</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Door #11 (Cabin Resort)">i</button>
+          <div class="item-info"><strong>Shiv Door #11 (Cabin Resort)</strong><div class="where">Lakeside Resort · Cabin Resort · Shiv Doors</div><p>Ve vánici za Joela přejdi ulici od čerpací stanice k motelu, prolez oknem koupelny nebo obejdi budovu dozadu ke kůlně.</p></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: Bus Depot · Highway Exit / Underground Tunnel -->
+      <section class="chapter">
+        <div class="chhead"><h2>Bus Depot · Highway Exit / Underground Tunnel</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i179"><label for="i179">Family Photograph</label><button type="button" class="item-info-button" aria-label="Show information: Family Photograph">i</button>
+          <div class="item-info"><strong>Family Photograph</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i180"><label for="i180">Note to Wife</label><button type="button" class="item-info-button" aria-label="Show information: Note to Wife">i</button>
+          <div class="item-info"><strong>Note to Wife</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i181"><label for="i181">Salt Lake Q.Z. Map</label><button type="button" class="item-info-button" aria-label="Show information: Salt Lake Q.Z. Map">i</button>
+          <div class="item-info"><strong>Salt Lake Q.Z. Map</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i182"><label for="i182">Joel &amp; Sarah Photo (dar)</label><button type="button" class="item-info-button" aria-label="Show information: Joel &amp; Sarah Photo (dar)">i</button>
+          <div class="item-info"><strong>Joel &amp; Sarah Photo (dar)</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Artefacts</div></div>
+        </div>
+
+        <div class="cat">Firefly Pendants</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i183"><label for="i183">Katerina Perich</label><button type="button" class="item-info-button" aria-label="Show information: Katerina Perich">i</button>
+          <div class="item-info"><strong>Katerina Perich</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/9wizemY6ER9mjFZaCASEdQ.jpg" alt="Herní screenshot lokace přívěsku Katerina Perich" loading="lazy"><div class="where">Bus Depot · Highway Exit</div><p>Za autem u dopravního kuželu pod sjezdem.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i184"><label for="i184">Nicole Hoo</label><button type="button" class="item-info-button" aria-label="Show information: Nicole Hoo">i</button>
+          <div class="item-info"><strong>Nicole Hoo</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/2WMfxL2nN33aL8NNAsLWQP.jpg" alt="Herní screenshot lokace přívěsku Nicole Hoo" loading="lazy"><div class="where">Bus Depot · Highway Exit</div><p>Visí na světlech u zdravotnických stanů po žirafách.</p></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i185"><label for="i185">Natalie Hoo</label><button type="button" class="item-info-button" aria-label="Show information: Natalie Hoo">i</button>
+          <div class="item-info"><strong>Natalie Hoo</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/7wbrymBpSA6g94sjYszYZP.jpg" alt="Herní screenshot lokace přívěsku Natalie Hoo" loading="lazy"><div class="where">Bus Depot · Underground Tunnel</div><p>Za havarovaným školním autobusem před tunelem.</p></div>
+        </div>
+
+        <div class="cat">Comics</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i186"><label for="i186">Precipitate</label><button type="button" class="item-info-button" aria-label="Show information: Precipitate">i</button>
+          <div class="item-info"><strong>Precipitate</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Comics</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i187"><label for="i187">Catalysis</label><button type="button" class="item-info-button" aria-label="Show information: Catalysis">i</button>
+          <div class="item-info"><strong>Catalysis</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Comics</div></div>
+        </div>
+
+        <div class="cat">Training manuals</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i188"><label for="i188">Bomb Shrapnel</label><button type="button" class="item-info-button" aria-label="Show information: Bomb Shrapnel">i</button>
+          <div class="item-info"><strong>Bomb Shrapnel</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Training manuals</div></div>
+        </div>
+
+        <div class="cat">Optional conversations</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i189"><label for="i189">Conversation #35</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #35">i</button>
+          <div class="item-info"><strong>Conversation #35</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i190"><label for="i190">Conversation #36</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #36">i</button>
+          <div class="item-info"><strong>Conversation #36</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i191"><label for="i191">Conversation #37</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #37">i</button>
+          <div class="item-info"><strong>Conversation #37</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i192"><label for="i192">Conversation #38</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #38">i</button>
+          <div class="item-info"><strong>Conversation #38</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i193"><label for="i193">Conversation #39</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #39">i</button>
+          <div class="item-info"><strong>Conversation #39</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i194"><label for="i194">Conversation #40</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #40">i</button>
+          <div class="item-info"><strong>Conversation #40</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Optional conversations</div></div>
+        </div>
+
+        <div class="cat">Additional items</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i195"><label for="i195">Workbench #10</label><button type="button" class="item-info-button" aria-label="Show information: Workbench #10">i</button>
+          <div class="item-info"><strong>Workbench #10</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Additional items</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i196"><label for="i196">Workbench #11</label><button type="button" class="item-info-button" aria-label="Show information: Workbench #11">i</button>
+          <div class="item-info"><strong>Workbench #11</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Additional items</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i197"><label for="i197">Pracovní nářadí #5</label><button type="button" class="item-info-button" aria-label="Show information: Pracovní nářadí #5">i</button>
+          <div class="item-info"><strong>Pracovní nářadí #5</strong><div class="where">Bus Depot · Highway Exit / Underground Tunnel · Additional items</div></div>
+        </div>
+
+        <div class="cat">Shiv Doors </div>
+        <div class="item has-info">
+          <input type="checkbox" id="shiv12"><label for="shiv12">Shiv Door #12 (Underground Tunnel)</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Door #12 (Underground Tunnel)">i</button>
+          <div class="item-info"><strong>Shiv Door #12 (Underground Tunnel)</strong><div class="where">Bus Depot · Underground Tunnel · Shiv Doors</div><p>Po souboji s Bloatery v tunelu a otevření mříže od Ellie projdi kolem pracovního stolu do další chodby a místo vlevo zahni vpravo.</p></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: The Firefly Lab · The Hospital -->
+      <section class="chapter">
+        <div class="chhead"><h2>The Firefly Lab · The Hospital</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i198"><label for="i198">Surgeon’s Recorder</label><button type="button" class="item-info-button" aria-label="Show information: Surgeon’s Recorder">i</button>
+          <div class="item-info"><strong>Surgeon’s Recorder</strong><div class="where">The Firefly Lab · The Hospital · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i199"><label for="i199">Marlene’s Recorder 1</label><button type="button" class="item-info-button" aria-label="Show information: Marlene’s Recorder 1">i</button>
+          <div class="item-info"><strong>Marlene’s Recorder 1</strong><div class="where">The Firefly Lab · The Hospital · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i200"><label for="i200">Marlene’s Journal</label><button type="button" class="item-info-button" aria-label="Show information: Marlene’s Journal">i</button>
+          <div class="item-info"><strong>Marlene’s Journal</strong><div class="where">The Firefly Lab · The Hospital · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i201"><label for="i201">Marlene’s Recorder 2</label><button type="button" class="item-info-button" aria-label="Show information: Marlene’s Recorder 2">i</button>
+          <div class="item-info"><strong>Marlene’s Recorder 2</strong><div class="where">The Firefly Lab · The Hospital · Artefacts</div></div>
+        </div>
+
+        <div class="cat">Firefly Pendants</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i202"><label for="i202">Bryony Stewart-Seume</label><button type="button" class="item-info-button" aria-label="Show information: Bryony Stewart-Seume">i</button>
+          <div class="item-info"><strong>Bryony Stewart-Seume</strong><div class="where">The Firefly Lab · The Hospital · Firefly Pendants</div><img src="https://cdn.mos.cms.futurecdn.net/bBR8mMEH3UQmfVfBKreJgP.jpg" alt="Herní screenshot lokace přívěsku Bryony Stewart-Seume" loading="lazy"><div class="where">The Firefly Lab · The Hospital</div><p>Na stole v místnosti za recepcí nemocnice.</p></div>
+        </div>
+
+        <div class="cat">Shiv Doors </div>
+        <div class="item has-info">
+          <input type="checkbox" id="shiv13"><label for="shiv13">Shiv Door #13 (The Hospital)</label><button type="button" class="item-info-button" aria-label="Show information: Shiv Door #13 (The Hospital)">i</button>
+          <div class="item-info"><strong>Shiv Door #13 (The Hospital)</strong><div class="where">The Firefly Lab · The Hospital · Shiv Doors</div><p>V nejvyšším patře nemocnice (6. patro) vyjdi ze schodiště a projdi za recepční pult přímo naproti – uvnitř je i přívěsek a nahrávka.</p></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: Jackson · Epilogue -->
+      <section class="chapter">
+        <div class="chhead"><h2>Jackson · Epilogue</h2><span class="chcount"></span></div>
+
+        <div class="cat">Comics</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i203"><label for="i203">Singularity</label><button type="button" class="item-info-button" aria-label="Show information: Singularity">i</button>
+          <div class="item-info"><strong>Singularity</strong><div class="where">Jackson · Epilogue · Comics</div></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: Left Behind · Back in a Flash -->
+      <section class="chapter">
+        <div class="chhead"><h2>Left Behind · Back in a Flash</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i204"><label for="i204">Combination Note</label><button type="button" class="item-info-button" aria-label="Show information: Combination Note">i</button>
+          <div class="item-info"><strong>Combination Note</strong><div class="where">Left Behind · Back in a Flash · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i205"><label for="i205">Pharmacy Key</label><button type="button" class="item-info-button" aria-label="Show information: Pharmacy Key">i</button>
+          <div class="item-info"><strong>Pharmacy Key</strong><div class="where">Left Behind · Back in a Flash · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i206"><label for="i206">Pharmacist’s Note</label><button type="button" class="item-info-button" aria-label="Show information: Pharmacist’s Note">i</button>
+          <div class="item-info"><strong>Pharmacist’s Note</strong><div class="where">Left Behind · Back in a Flash · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i207"><label for="i207">Salon Note</label><button type="button" class="item-info-button" aria-label="Show information: Salon Note">i</button>
+          <div class="item-info"><strong>Salon Note</strong><div class="where">Left Behind · Back in a Flash · Artefacts</div></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: Left Behind · Mallrats -->
+      <section class="chapter">
+        <div class="chhead"><h2>Left Behind · Mallrats</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i208"><label for="i208">Wanted Poster</label><button type="button" class="item-info-button" aria-label="Show information: Wanted Poster">i</button>
+          <div class="item-info"><strong>Wanted Poster</strong><div class="where">Left Behind · Mallrats · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i209"><label for="i209">Warning Note</label><button type="button" class="item-info-button" aria-label="Show information: Warning Note">i</button>
+          <div class="item-info"><strong>Warning Note</strong><div class="where">Left Behind · Mallrats · Artefacts</div></div>
+        </div>
+
+        <div class="cat">Optional conversations</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i210"><label for="i210">Conversation #41</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #41">i</button>
+          <div class="item-info"><strong>Conversation #41</strong><div class="where">Left Behind · Mallrats · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i211"><label for="i211">Conversation #42</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #42">i</button>
+          <div class="item-info"><strong>Conversation #42</strong><div class="where">Left Behind · Mallrats · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i212"><label for="i212">Conversation #43</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #43">i</button>
+          <div class="item-info"><strong>Conversation #43</strong><div class="where">Left Behind · Mallrats · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i213"><label for="i213">Conversation #44</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #44">i</button>
+          <div class="item-info"><strong>Conversation #44</strong><div class="where">Left Behind · Mallrats · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i214"><label for="i214">Conversation #45</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #45">i</button>
+          <div class="item-info"><strong>Conversation #45</strong><div class="where">Left Behind · Mallrats · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i215"><label for="i215">Conversation #46</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #46">i</button>
+          <div class="item-info"><strong>Conversation #46</strong><div class="where">Left Behind · Mallrats · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i216"><label for="i216">Conversation #47</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #47">i</button>
+          <div class="item-info"><strong>Conversation #47</strong><div class="where">Left Behind · Mallrats · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i217"><label for="i217">Conversation #48</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #48">i</button>
+          <div class="item-info"><strong>Conversation #48</strong><div class="where">Left Behind · Mallrats · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i218"><label for="i218">Conversation #49</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #49">i</button>
+          <div class="item-info"><strong>Conversation #49</strong><div class="where">Left Behind · Mallrats · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i219"><label for="i219">Conversation #50</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #50">i</button>
+          <div class="item-info"><strong>Conversation #50</strong><div class="where">Left Behind · Mallrats · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i220"><label for="i220">Conversation #51</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #51">i</button>
+          <div class="item-info"><strong>Conversation #51</strong><div class="where">Left Behind · Mallrats · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i221"><label for="i221">Conversation #52</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #52">i</button>
+          <div class="item-info"><strong>Conversation #52</strong><div class="where">Left Behind · Mallrats · Optional conversations</div></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: Left Behind · So Close -->
+      <section class="chapter">
+        <div class="chhead"><h2>Left Behind · So Close</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i222"><label for="i222">Atrium Note</label><button type="button" class="item-info-button" aria-label="Show information: Atrium Note">i</button>
+          <div class="item-info"><strong>Atrium Note</strong><div class="where">Left Behind · So Close · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i223"><label for="i223">Generator Note</label><button type="button" class="item-info-button" aria-label="Show information: Generator Note">i</button>
+          <div class="item-info"><strong>Generator Note</strong><div class="where">Left Behind · So Close · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i224"><label for="i224">Atrium Recorder</label><button type="button" class="item-info-button" aria-label="Show information: Atrium Recorder">i</button>
+          <div class="item-info"><strong>Atrium Recorder</strong><div class="where">Left Behind · So Close · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i225"><label for="i225">Medical Supplies</label><button type="button" class="item-info-button" aria-label="Show information: Medical Supplies">i</button>
+          <div class="item-info"><strong>Medical Supplies</strong><div class="where">Left Behind · So Close · Artefacts</div></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: Left Behind · Fun and Games -->
+      <section class="chapter">
+        <div class="chhead"><h2>Left Behind · Fun and Games</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i226"><label for="i226">No Pun Intended: Volume Too (dar)</label><button type="button" class="item-info-button" aria-label="Show information: No Pun Intended: Volume Too (dar)">i</button>
+          <div class="item-info"><strong>No Pun Intended: Volume Too (dar)</strong><div class="where">Left Behind · Fun and Games · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i227"><label for="i227">Kitchen Note</label><button type="button" class="item-info-button" aria-label="Show information: Kitchen Note">i</button>
+          <div class="item-info"><strong>Kitchen Note</strong><div class="where">Left Behind · Fun and Games · Artefacts</div></div>
+        </div>
+
+        <div class="cat">Optional conversations</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i228"><label for="i228">Conversation #53</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #53">i</button>
+          <div class="item-info"><strong>Conversation #53</strong><div class="where">Left Behind · Fun and Games · Optional conversations</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i229"><label for="i229">Conversation #54</label><button type="button" class="item-info-button" aria-label="Show information: Conversation #54">i</button>
+          <div class="item-info"><strong>Conversation #54</strong><div class="where">Left Behind · Fun and Games · Optional conversations</div></div>
+        </div>
+
+        <div class="cat">Ellie's jokes</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i230"><label for="i230">Vtipy #6</label><button type="button" class="item-info-button" aria-label="Show information: Vtipy #6">i</button>
+          <div class="item-info"><strong>Vtipy #6</strong><div class="where">Left Behind · Fun and Games · Ellie's jokesy</div></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: Left Behind · The Enemy of My Enemy -->
+      <section class="chapter">
+        <div class="chhead"><h2>Left Behind · The Enemy of My Enemy</h2><span class="chcount"></span></div>
+
+        <div class="cat">Artefacts</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i231"><label for="i231">Crew Photo</label><button type="button" class="item-info-button" aria-label="Show information: Crew Photo">i</button>
+          <div class="item-info"><strong>Crew Photo</strong><div class="where">Left Behind · The Enemy of My Enemy · Artefacts</div></div>
+        </div>
+        <div class="item has-info">
+          <input type="checkbox" id="i232"><label for="i232">Duct Recorder</label><button type="button" class="item-info-button" aria-label="Show information: Duct Recorder">i</button>
+          <div class="item-info"><strong>Duct Recorder</strong><div class="where">Left Behind · The Enemy of My Enemy · Artefacts</div></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- KAPITOLA: Left Behind · Escape from Liberty Gardens -->
+      <section class="chapter">
+        <div class="chhead"><h2>Left Behind · Escape from Liberty Gardens</h2><span class="chcount"></span></div>
+
+        <div class="cat">Poznámka</div>
+        <div class="item has-info">
+          <input type="checkbox" id="i233"><label for="i233">V této části nejsou žádné sběratelské předměty.</label><button type="button" class="item-info-button" aria-label="Show information: V této části nejsou žádné sběratelské předměty.">i</button>
+          <div class="item-info"><strong>V této části nejsou žádné sběratelské předměty.</strong><div class="where">Left Behind · Escape from Liberty Gardens · Poznámka</div></div>
+        </div>
+      </section>
+    </div>
+
+<div class="note">
+<b>Důležité:</b> Tohle je checklist sběratelských předmětů a volitelných interakcí. Nezahrnuje bojové trofeje. Všech 13 dveří na kudlu (Shiv Doors) je zařazeno přímo do příslušných kapitol. V některých případech se komiks objeví v inventáři automaticky a některé Artefacts se získají příběhově. Počty Conversationů a vtipů jsou vedené samostatně.</div>
+<footer>Zdroj struktury a názvů: <a href="https://www.powerpyx.com/the-last-of-us-ps5-remake-collectibles-guide/" target="_blank" rel="noopener">PowerPyx – The Last of Us PS5 Remake Collectibles Guide. Zaškrtnutí se ukládá v tomto prohlížeči.</footer>
+  </main>
+  <script src="script.js" defer></script>
+  <script>
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.item-info-button');
+      const insideInfo = e.target.closest('.item-info');
+
+      // Pokud uživatel klikl dovnitř otevřené bubliny (např. na odkaz), nezavírat ji
+      if (insideInfo) return;
+
+      // Zavřít všechny ostatní otevřené bubliny
+      document.querySelectorAll('.item.has-info.show-info').forEach((item) => {
+        if (!btn || !item.contains(btn)) {
+          item.classList.remove('show-info');
+          const b = item.querySelector('.item-info-button');
+          if (b) b.classList.remove('is-open');
+        }
+      });
+
+      // Na mobilu / dotykovém zařízení přepnout otevření po klepnutí na "i"
+      if (btn) {
+        e.stopPropagation();
+        const item = btn.closest('.item.has-info');
+        if (item) {
+          item.classList.toggle('show-info');
+          btn.classList.toggle('is-open');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
